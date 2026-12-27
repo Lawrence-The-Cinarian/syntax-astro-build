@@ -1,393 +1,67 @@
 {
-  "name": "Astro",
-  "scopeName": "source.astro",
-  "fileTypes": ["astro"],
-  "injections": {
-    "L:(meta.script.astro) (meta.lang.json) - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?!</)",
-          "end": "(?=</)",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.json",
-          "patterns": [
-            {
-              "include": "source.json"
-            }
-          ]
-        }
-      ]
-    },
-    "L:(meta.script.astro) (meta.lang.js | meta.lang.javascript | meta.lang.partytown | meta.lang.node) - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</script[\\s>])",
-          "end": "(?=</script[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.js",
-          "patterns": [
-            {
-              "include": "source.js"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</script[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.js",
-          "patterns": [
-            {
-              "include": "source.js"
-            }
-          ]
-        }
-      ]
-    },
-    "L:(meta.script.astro) (meta.lang.ts | meta.lang.typescript) - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</script[\\s>])",
-          "end": "(?=</script[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.ts",
-          "patterns": [
-            {
-              "include": "source.ts"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</script[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.ts",
-          "patterns": [
-            {
-              "include": "source.ts"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.script.astro - meta.lang - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</script[\\s>])",
-          "end": "(?=</script[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.js",
-          "patterns": [
-            {
-              "include": "source.js"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</script[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.js",
-          "patterns": [
-            {
-              "include": "source.js"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.style.astro meta.lang.stylus - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</style[\\s>])",
-          "end": "(?=</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.stylus",
-          "patterns": [
-            {
-              "include": "source.stylus"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.stylus",
-          "patterns": [
-            {
-              "include": "source.stylus"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.style.astro meta.lang.sass - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</style[\\s>])",
-          "end": "(?=</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.sass",
-          "patterns": [
-            {
-              "include": "source.sass"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.sass",
-          "patterns": [
-            {
-              "include": "source.sass"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.style.astro meta.lang.css - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</style[\\s>])",
-          "end": "(?=</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css",
-          "patterns": [
-            {
-              "include": "source.css"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css",
-          "patterns": [
-            {
-              "include": "source.css"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.style.astro meta.lang.scss - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</style[\\s>])",
-          "end": "(?=</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css.scss",
-          "patterns": [
-            {
-              "include": "source.css.scss"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css.scss",
-          "patterns": [
-            {
-              "include": "source.css.scss"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.style.astro meta.lang.less - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</style[\\s>])",
-          "end": "(?=</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css.less",
-          "patterns": [
-            {
-              "include": "source.css.less"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css.less",
-          "patterns": [
-            {
-              "include": "source.css.less"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.style.astro meta.lang.postcss - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</style[\\s>])",
-          "end": "(?=</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css.postcss",
-          "patterns": [
-            {
-              "include": "source.css.postcss"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css.postcss",
-          "patterns": [
-            {
-              "include": "source.css.postcss"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.style.astro - meta.lang - (meta.embedded.block source)": {
-      "patterns": [
-        {
-          "begin": "(?<=>)(?=[^\\n]+</style[\\s>])",
-          "end": "(?=</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css",
-          "patterns": [
-            {
-              "include": "source.css"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=>)(?!</)",
-          "while": "^(?!\\s*</style[\\s>])",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.css",
-          "patterns": [
-            {
-              "include": "source.css"
-            }
-          ]
-        }
-      ]
-    },
-    "L:meta.embedded.expression.astro - meta.embedded.block": {
-      "patterns": [
-        {
-          "include": "#tags-lang"
-        }
-      ]
-    }
-  },
+  "name": "Blood",
+  "scopeName": "source.blood",
+  "fileTypes": [
+    "blood"
+  ],
   "patterns": [
     {
-      "include": "#scope"
+      "name": "comment.line.double-slash.blood",
+      "match": "//.*$"
     },
     {
-      "include": "#frontmatter"
+      "name": "string.quoted.double.blood",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.blood",
+          "match": "\\\\."
+        }
+      ]
     },
     {
-      "include": "#text"
+      "name": "string.quoted.single.blood",
+      "match": "'(\\\\.|[^\\\\'])'"
+    },
+    {
+      "name": "meta.annotation.blood",
+      "match": "@[A-Za-z_]\\w*"
+    },
+    {
+      "name": "constant.numeric.blood",
+      "match": "\\b(0x[0-9A-Fa-f_]+|0b[01_]+|\\d[\\d_]*(\\.\\d[\\d_]*)?)([iuf](8|16|32|64|128|size))?\\b"
+    },
+    {
+      "name": "keyword.control.blood",
+      "match": "\\b(if|else|match|for|while|loop|in|break|continue|return|fail|catch|try|defer|errdefer|provide|is)\\b"
+    },
+    {
+      "name": "keyword.other.blood",
+      "match": "\\b(fn|let|mut|move|pub|priv|struct|enum|impl|trait|namespace|use|test|needs|fails|requires|ensures|from|region|recur)\\b"
+    },
+    {
+      "name": "constant.language.blood",
+      "match": "\\b(true|false)\\b"
+    },
+    {
+      "name": "storage.type.blood",
+      "match": "\\b([iu](8|16|32|64|128|size)|f32|f64|bool|str|char)\\b"
+    },
+    {
+      "name": "entity.name.type.blood",
+      "match": "\\b[A-Z]\\w*\\b"
+    },
+    {
+      "name": "entity.name.function.blood",
+      "match": "\\b[a-z_]\\w*(?=\\s*(<[^>()]*>)?\\()"
+    },
+    {
+      "name": "keyword.operator.blood",
+      "match": "->|=>|\\?\\?|\\?|==|!=|<=|>=|&&|\\|\\||[-+*/%=<>!&|^]"
     }
-  ],
-  "repository": {
-    "frontmatter": {
-      "begin": "\\A(-{3})\\s*$",
-      "end": "(^|\\G)(-{3})|\\.{3}\\s*$",
-      "beginCaptures": {
-        "1": {
-          "name": "comment"
-        }
-      },
-      "endCaptures": {
-        "2": {
-          "name": "comment"
-        }
-      },
-      "patterns": [
-        {
-          "begin": "(?<=\\n)(?=[^\\n]+^-{3})",
-          "end": "(?=^-{3})",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.ts",
-          "patterns": [
-            {
-              "include": "source.ts"
-            }
-          ]
-        },
-        {
-          "begin": "(?<=\\n)",
-          "while": "^(?!\\s*-{3})",
-          "name": "meta.embedded.block.astro",
-          "contentName": "source.ts",
-          "patterns": [
-            {
-              "include": "source.ts"
-            }
-          ]
-        }
-      ]
-    },
-    "scope": {
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#tags"
-        },
-        {
-          "include": "#interpolation"
-        },
-        {
-          "include": "#entities"
-        }
-      ]
-    },
-    "comments": {
-      "begin": "<!--",
-      "end": "-->",
-      "captures": {
-        "0": {
-          "name": "punctuation.definition.comment.astro"
-        }
-      },
-      "name": "comment.block.astro",
-      "patterns": [
-        {
-          "match": "\\G-?>|<!--(?!>)|<!-(?=-->)|--!>",
-          "name": "invalid.illegal.characters-not-allowed-here.astro"
-        }
-      ]
-    },
-    "interpolation": {
-      "patterns": [
-        {
-          "begin": "\\{",
-          "end": "\\}",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.section.embedded.begin.astro"
-            }
-          },
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.section.embedded.end.astro"
-            }
-          },
-          "contentName": "meta.embedded.expression.astro source.tsx",
-          "patterns": [
-            {
-              "begin": "\\G\\s*(?={)",
-              "end": "(?<=})",
+  ]
+}end": "(?<=})",
               "patterns": [
                 {
                   "include": "source.tsx#object-literal"
