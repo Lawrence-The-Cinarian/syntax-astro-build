@@ -2,8 +2,8 @@
   "languages": [
     {
       "grammar": "astro.tmLanguage.json",
-      "name": "Astro",
-      "scopeName": "source.astro",
+      "name": "Blood",
+      "scopeName": "source.blood",
       "languageConfiguration": "Astro.config.json"
     }
   ]
