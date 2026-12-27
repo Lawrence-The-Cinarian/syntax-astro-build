@@ -1,26 +1,64 @@
 {
   "name": "Blood",
   "scopeName": "source.blood",
-  "fileTypes": ["blood"],
+  "fileTypes": [
+    "blood"
+  ],
   "patterns": [
-    { "name": "comment.line.double-slash.blood", "match": "//.*$" },
+    {
+      "name": "comment.line.double-slash.blood",
+      "match": "//.*$"
+    },
     {
       "name": "string.quoted.double.blood",
       "begin": "\"",
       "end": "\"",
       "patterns": [
-        { "name": "constant.character.escape.blood", "match": "\\\\." }
+        {
+          "name": "constant.character.escape.blood",
+          "match": "\\\\."
+        }
       ]
     },
-    { "name": "string.quoted.single.blood", "match": "'(\\\\.|[^\\\\'])'" },
-    { "name": "meta.annotation.blood", "match": "@[A-Za-z_]\\w*" },
-    { "name": "constant.numeric.blood", "match": "\\b(0x[0-9A-Fa-f_]+|0b[01_]+|\\d[\\d_]*(\\.\\d[\\d_]*)?)([iuf](8|16|32|64|128|size))?\\b" },
-    { "name": "keyword.control.blood", "match": "\\b(if|else|match|for|while|loop|in|break|continue|return|fail|catch|try|defer|errdefer|provide|is)\\b" },
-    { "name": "keyword.other.blood", "match": "\\b(fn|let|mut|move|pub|priv|struct|enum|impl|trait|namespace|use|test|needs|fails|requires|ensures|from|region|recur)\\b" },
-    { "name": "constant.language.blood", "match": "\\b(true|false)\\b" },
-    { "name": "storage.type.blood", "match": "\\b([iu](8|16|32|64|128|size)|f32|f64|bool|str|char)\\b" },
-    { "name": "entity.name.type.blood", "match": "\\b[A-Z]\\w*\\b" },
-    { "name": "entity.name.function.blood", "match": "\\b[a-z_]\\w*(?=\\s*(<[^>()]*>)?\\()" },
-    { "name": "keyword.operator.blood", "match": "->|=>|\\?\\?|\\?|==|!=|<=|>=|&&|\\|\\||[-+*/%=<>!&|^]" }
+    {
+      "name": "string.quoted.single.blood",
+      "match": "'(\\\\.|[^\\\\'])'"
+    },
+    {
+      "name": "meta.annotation.blood",
+      "match": "@[A-Za-z_]\\w*"
+    },
+    {
+      "name": "constant.numeric.blood",
+      "match": "\\b(0x[0-9A-Fa-f_]+|0b[01_]+|\\d[\\d_]*(\\.\\d[\\d_]*)?)([iuf](8|16|32|64|128|size))?\\b"
+    },
+    {
+      "name": "keyword.control.blood",
+      "match": "\\b(if|else|match|for|while|loop|in|break|continue|return|fail|catch|try|defer|errdefer|provide|is)\\b"
+    },
+    {
+      "name": "keyword.other.blood",
+      "match": "\\b(fn|let|mut|move|pub|priv|struct|enum|impl|trait|namespace|use|test|needs|fails|requires|ensures|from|region|recur)\\b"
+    },
+    {
+      "name": "constant.language.blood",
+      "match": "\\b(true|false)\\b"
+    },
+    {
+      "name": "storage.type.blood",
+      "match": "\\b([iu](8|16|32|64|128|size)|f32|f64|bool|str|char)\\b"
+    },
+    {
+      "name": "entity.name.type.blood",
+      "match": "\\b[A-Z]\\w*\\b"
+    },
+    {
+      "name": "entity.name.function.blood",
+      "match": "\\b[a-z_]\\w*(?=\\s*(<[^>()]*>)?\\()"
+    },
+    {
+      "name": "keyword.operator.blood",
+      "match": "->|=>|\\?\\?|\\?|==|!=|<=|>=|&&|\\|\\||[-+*/%=<>!&|^]"
+    }
   ]
 }
